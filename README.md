@@ -50,7 +50,6 @@ Verify your binary:
 ```bash
 which ntfs-3g && ntfs-3g --version
 ```
-Use code with caution.
 
 ## 3. Install the Automount Agent & CLI Helpers
 
