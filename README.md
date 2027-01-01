@@ -116,9 +116,3 @@ To remove the LaunchAgent, sudoers rule, and helper scripts (leaving your compil
 ```
 
 ---
-
-### Final End-to-End Verification Checklist
-Once you save `README.md` and run `./install.sh`, test the complete lifecycle once so you know every script in your repo works as advertised:
-1. Run `ntfs-clean` to unmount your currently connected `Elements` drive cleanly.
-2. Unplug the USB cable, wait 5 seconds, and plug it back in.
-3. Wait ~4 seconds and run `cat /tmp/ntfs-automount.log`—you should see `SUCCESS: Mounted /dev/disk7s1 read/write at '/Volumes/Elements'`.
