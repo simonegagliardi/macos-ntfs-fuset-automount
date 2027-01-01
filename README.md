@@ -9,6 +9,13 @@
 
 ---
 
+### Known Behavior & Tips
+
+* **Brief Read-Only Flash on Plug-In (~2s):** Because this tool triggers via `launchd` `WatchPaths` on `/Volumes`, macOS initially mounts the drive read-only through FSKit before `ntfs-mount` automatically unmounts it and remounts it read/write via `ntfs-3g`. You will briefly see the volume appear, disappear, and reappear as read/write (`fuse-t`).
+* **Ejecting in Finder:** FUSE-T exposes the mounted volume over a local NFS bridge, which Finder displays as a mounted volume/server (`fuse-t`) pointing to `/Volumes/<VolumeName>`. Click into the drive in Finder's sidebar first to make sure you are ejecting the mounted volume cleanly—or run `ntfs-clean` from Terminal for a guaranteed clean unmount and mountpoint cleanup (`ntfs-clean --recover` if a cable was yanked).
+
+---
+
 ## 1. Prerequisites: Install FUSE-T & Build Tools
 
 Create `/usr/local/include` first (so FUSE-T's installer links its C headers cleanly), then install `FUSE-T` and the autotools build chain via Homebrew:
