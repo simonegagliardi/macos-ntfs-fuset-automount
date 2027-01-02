@@ -71,9 +71,9 @@ cat << PLIST_EOF > "$AGENT_PLIST"
   <key>ThrottleInterval</key>
   <integer>5</integer>
   <key>StandardOutPath</key>
-  <string>/tmp/ntfs-automount.log</string>
+  <string>$HOME/Library/Logs/ntfs-automount.log</string>
   <key>StandardErrorPath</key>
-  <string>/tmp/ntfs-automount.log</string>
+  <string>$HOME/Library/Logs/ntfs-automount.log</string>
 </dict>
 </plist>
 PLIST_EOF

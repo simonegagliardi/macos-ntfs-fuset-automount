@@ -3,7 +3,9 @@ set -euo pipefail
 
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-LOG_FILE="/tmp/ntfs-automount.log"
+LOG_DIR="$HOME/Library/Logs"
+LOG_FILE="$LOG_DIR/ntfs-automount.log"
+mkdir -p "$LOG_DIR"
 
 log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"

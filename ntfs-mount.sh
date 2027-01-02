@@ -4,7 +4,9 @@ set -euo pipefail
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 NTFS3G_BIN="$(command -v ntfs-3g || true)"
-LOG_FILE="/tmp/ntfs-automount.log"
+LOG_DIR="$HOME/Library/Logs"
+LOG_FILE="$LOG_DIR/ntfs-automount.log"
+mkdir -p "$LOG_DIR"
 LOCK_DIR="/tmp/ntfs-automount.lock"
 
 log() {

@@ -102,7 +102,7 @@ This cleans up orphaned ntfs-3g / go-nfsv4 processes, removes stale empty mount 
 
 Logs & Troubleshooting
 
-Check /tmp/ntfs-automount.log for mount/unmount timestamps and diagnostics:
+Check ~/Library/Logs/ntfs-automount.log for mount/unmount timestamps and diagnostics:
 
 ```bash
 cat /tmp/ntfs-automount.log
