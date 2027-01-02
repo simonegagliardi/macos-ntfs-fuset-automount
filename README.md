@@ -33,7 +33,7 @@ Clone the FUSE-T-patched ntfs-3g fork into ~/src and compile it with -Wl,-rpath 
 
 ```bash
 mkdir -p ~/src && cd ~/src
-git clone https://github.com
+git clone https://github.com/macos-fuse-t/ntfs-3g
 cd ntfs-3g
 ./autogen.sh
 
