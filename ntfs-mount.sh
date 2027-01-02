@@ -7,6 +7,9 @@ NTFS3G_BIN="$(command -v ntfs-3g || true)"
 LOG_DIR="$HOME/Library/Logs"
 LOG_FILE="$LOG_DIR/ntfs-automount.log"
 mkdir -p "$LOG_DIR"
+# FUSE-T backend: "smb" (fast, recommended) or "nfs" (fallback).
+# Override at runtime with: NTFS_FUSE_BACKEND=nfs
+FUSE_BACKEND="${NTFS_FUSE_BACKEND:-smb}"
 LOCK_DIR="/tmp/ntfs-automount.lock"
 
 log() {
@@ -63,11 +66,14 @@ while IFS= read -r line; do
     -o allow_other \
     -o uid="$CONSOLE_UID" \
     -o gid="$CONSOLE_GID" \
-    -o "volname=$label" >> "$LOG_FILE" 2>&1; then
+    -o "volname=$label" \
+    -o "backend=$FUSE_BACKEND" \
+    -o noatime \
+    -o async >> "$LOG_FILE" 2>&1; then
     log "SUCCESS: Mounted $dev read/write at '$target_mp' (uid=$CONSOLE_UID, gid=$CONSOLE_GID)"
     osascript -e "display notification \"'$label' is now mounted Read/Write.\" with title \"NTFS-3G Automount\"" 2>/dev/null || true
   else
     log "ERROR: Failed to mount $dev at '$target_mp'"
-    osascript -e "display dialog \"Failed to remount '$label' Read/Write. Check /tmp/ntfs-automount.log.\" buttons {\"OK\"} default button \"OK\" with icon stop" 2>/dev/null || true
+    osascript -e "display dialog \"Failed to remount '$label' Read/Write. Check ~/Library/Logs/ntfs-automount.log.\" buttons {\"OK\"} default button \"OK\" with icon stop" 2>/dev/null || true
   fi
 done < <(mount | grep -E "^/dev/disk[0-9]+s[0-9]+ on .* \(ntfs,.*read-only" || true)

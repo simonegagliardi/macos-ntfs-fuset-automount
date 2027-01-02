@@ -42,6 +42,7 @@ unmount_volume() {
   if [ -d "$mp" ] && [ -z "$(ls -A "$mp" 2>/dev/null)" ]; then
     sudo rmdir "$mp" 2>/dev/null || true
     log "Cleaned up empty mountpoint '$mp'."
+  sudo pkill -TERM -f "ntfs-3g.*${mp}" 2>/dev/null || true
   fi
 }
 
